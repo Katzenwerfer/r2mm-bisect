@@ -17,6 +17,17 @@ if (-not $candidates -or $candidates.Count -eq 0) {
     exit
 }
 
+Write-Host "The following mods are identified as dependencies and must be enabled throughout the test:" -ForegroundColor 'Yellow'
+foreach ($depName in $ModList_OnlyDependencies) {
+    Write-Host "  * $depName"
+}
+
+$confirm = Read-Host "`nHave you enabled and tested all dependencies? ([Y]es / [N]o)"
+if ($confirm -notmatch '^[yY]') {
+    Write-Host "`nPlease enable and verify the dependencies first, then restart the search." -ForegroundColor 'Yellow'
+    exit
+}
+
 $step = 1
 $originalCount = $candidates.Count
 
